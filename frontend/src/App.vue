@@ -295,7 +295,7 @@ onMounted(async () => {
     applyVersion(resp.data);
     showLogin.value = false;
   } catch (err: any) {
-    if (err?.response?.status === 401 || err?.response?.status === 403) {
+    if (!isAuthenticated.value) {
       showLogin.value = true;
     }
   } finally {
